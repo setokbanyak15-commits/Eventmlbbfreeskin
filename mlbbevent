@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MLBB Fan Event Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#eaf4ff;
+font-family:Arial,sans-serif}
+header{height:65px;background:#101c32;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 16px;position:sticky;top:0;z-index:5}
+.logo{font-weight:bold;color:#f5c86d}
+button{cursor:pointer}
+.banner{margin:10px;height:190px;border-radius:9px;
+background:linear-gradient(130deg,#142c53,#41618a,#111a36);
+display:flex;flex-direction:column;justify-content:center;
+align-items:center;text-align:center}
+.banner h1{color:#f7d17b;font-size:30px}
+.banner p{letter-spacing:2px}
+.timer,.section{margin:12px 10px;padding:14px;
+background:#102440;border:1px solid #36577b;border-radius:8px}
+.timer{text-align:center;color:#74e8ff}
+.section h3{margin:0;color:#d7e8ff;font-size:15px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);
+gap:7px;margin:12px 10px}
+.item{background:#183353;border:1px solid #3a5c83;
+border-radius:5px;overflow:hidden;text-align:center;
+cursor:pointer}
+.art{height:145px;background:linear-gradient(145deg,#365e8c,#172b4d);
+display:flex;align-items:center;justify-content:center}
+.art span{font-size:36px}
+.item p{font-size:11px;margin:6px 2px;color:#bdeeff}
+.price{font-size:11px;color:#f2d17c;padding:5px}
+.modal{display:none;position:fixed;inset:0;background:#000b;
+z-index:10;align-items:center;justify-content:center;padding:18px}
+.panel{width:100%;max-width:390px;background:#193a60;
+border:1px solid #82b4df;border-radius:8px;padding:20px;
+box-shadow:0 10px 40px #0008}
+.panel h2{text-align:center;color:#f5d58b;font-size:20px}
+.panel input{width:100%;padding:13px;margin:7px 0;
+background:#102743;border:1px solid #6686a9;color:white}
+.action{background:linear-gradient(#e9d39c,#a8874d);
+border:0;padding:13px;color:white;font-weight:bold;width:100%;
+margin-top:12px}
+.close{float:right;background:none;border:0;color:white;font-size:22px}
+.note{font-size:11px;color:#bcd1e8;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">⚔ MOBILE LEGENDS</div>
+ <div>🌐 EN　☰</div>
+</header>
+
+<div class="banner">
+ <p>✨ SPECIAL EVENT ✨</p>
+ <h1>LEGEND SERIES</h1>
+ <p>DEADLY SINS UNLEASHED</p>
+</div>
+
+<div class="timer">
+ ⏳ EVENT ENDS IN
+ <strong id="clock">08 : 45 : 00</strong>
+</div>
+
+<div class="section">
+ <h3>♧ MPL Squad Recall Effect</h3>
+</div>
+
+<div class="section">
+ <h3>✦ Legend Series • Special Limited</h3>
+</div>
+
+<div class="products" id="products"></div>
+
+<div class="section">
+ <h3>✦ Limited Skin Event • Exclusive</h3>
+</div>
+
+<div class="products" id="limited"></div>
+
+<div class="modal" id="detail">
+ <div class="panel">
+  <button class="close" onclick="closeModal()">×</button>
+  <h2 id="skinName">Skin Overview</h2>
+  <div class="art" style="height:180px;border-radius:6px">
+   <span>⚔️</span>
+  </div>
+  <p class="note">Event skin demo. Tidak ada transaksi
+  atau pengiriman item sungguhan.</p>
+  <p>Price: 💎 1</p>
+  <button class="action" onclick="demoPurchase()">
+   Purchase (DEMO)
+  </button>
+ </div>
+</div>
+
+<div class="modal" id="verification">
+ <div class="panel">
+  <button class="close" onclick="closeModal()">×</button>
+  <h2>Demo Verification</h2>
+  <p class="note">
+   Ini hanya simulasi antarmuka. Jangan masukkan Game ID,
+   Zone ID, password, atau informasi akun asli.
+  </p>
+  <input placeholder="Contoh: DEMO123 (dummy)" disabled>
+  <input placeholder="Demo Zone (dummy)" disabled>
+  <button class="action" onclick="closeModal()">
+   Close Demo
+  </button>
+ </div>
+</div>
+
+<script>
+const skins=[
+ "Kagura","Lesley","Fanny","Guinevere",
+ "Layla","Alpha","Freya","Lunox",
+ "Bruno","Argus","Balmond","Kimmy",
+ "Alice","Arlott","Vale","Special Skin"
+];
+
+function makeCards(target,names){
+ const el=document.getElementById(target);
+ names.forEach(name=>{
+  const card=document.createElement("div");
+  card.className="item";
+  card.innerHTML=`
+   <div class="art"><span>⚔️</span></div>
+   <p>${name}</p>
+   <div class="price">💎 1</div>`;
+  card.onclick=()=>openSkin(name);
+  el.appendChild(card);
+ });
+}
+
+makeCards("products",skins.slice(0,8));
+makeCards("limited",skins.slice(8));
+
+function openSkin(name){
+ document.getElementById("skinName").textContent=name;
+ document.getElementById("detail").style.display="flex";
+}
+function closeModal(){
+ document.querySelectorAll(".modal").forEach(m=>
+ m.style.display="none");
+}
+function demoPurchase(){
+ closeModal();
+ alert("Ini hanya simulasi pembelian. Tidak ada transaksi.");
+}
+
+let seconds=8*3600+45*60;
+setInterval(()=>{
+ seconds=Math.max(0,seconds-1);
+ let h=Math.floor(seconds/3600);
+ let m=Math.floor(seconds%3600/60);
+ let s=seconds%60;
+ document.getElementById("clock").textContent=
+ [h,m,s].map(x=>String(x).padStart(2,"0")).join(" : ");
+},1000);
+</script>
+</body>
+</html>
